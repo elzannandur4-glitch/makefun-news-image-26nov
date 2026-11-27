@@ -6,6 +6,7 @@ category chips, and a sources footer. Pure standard library — the pixel
 buffer, the bitmap typeface and the PNG encoder are all written here.
 """
 
+import os
 import struct
 import sys
 import zlib
@@ -321,7 +322,14 @@ def render():
 
 
 def main(argv):
-    out = argv[1] if len(argv) > 1 else "entry.png"
+    if len(argv) > 1:
+        out = argv[1]
+    elif os.environ.get("MAKEFUN_OUTPUT_DIR"):
+        # The grader mounts the repo read-only and gives us a writable
+        # output directory; write the image there when it is provided.
+        out = os.path.join(os.environ["MAKEFUN_OUTPUT_DIR"], "entry.png")
+    else:
+        out = "entry.png"
     save_png(render(), out)
     print("wrote", out)
 
