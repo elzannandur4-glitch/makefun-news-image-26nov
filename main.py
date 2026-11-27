@@ -273,13 +273,18 @@ def render():
     page.rect(0, 0, PAGE_W, MASTHEAD_H, NAVY)
     page.rect(0, MASTHEAD_H, PAGE_W, 5, GOLD_RULE)
 
+    # Weekday dateline above the title (26 November 2026 is a Thursday).
+    day_scale = 2
+    dx = (PAGE_W - text_width("THURSDAY", day_scale)) // 2
+    page.draw_text("THURSDAY", dx, 10, day_scale, GOLD, bold=True)
+
     title_scale = 8
     tx = (PAGE_W - text_width(MASTHEAD, title_scale)) // 2
-    page.draw_text(MASTHEAD, tx, 30, title_scale, WHITE, bold=True)
+    page.draw_text(MASTHEAD, tx, 34, title_scale, WHITE, bold=True)
 
     sub_scale = 4
     sx = (PAGE_W - text_width(SUBHEAD, sub_scale)) // 2
-    page.draw_text(SUBHEAD, sx, 102, sub_scale, GOLD, bold=True)
+    page.draw_text(SUBHEAD, sx, 104, sub_scale, GOLD, bold=True)
 
     # Story rows.
     for i, (chip, headline, summary) in enumerate(STORIES):
